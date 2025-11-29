@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Enforce HTTPS and block mixed content -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; block-all-mixed-content">
+    <script>
+      (function () {
+        try {
+          var host = window.location.hostname;
+          var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || /\.local$/.test(host);
+          if (window.location.protocol === 'http:' && !isLocal) {
+            var httpsURL = 'https://' + window.location.host + window.location.pathname + window.location.search + window.location.hash;
+            window.location.replace(httpsURL);
+          }
+        } catch (e) { /* no-op */ }
+      })();
+    </script>
+    <title>Change Management System</title>
+    <link rel="stylesheet" href="/index.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div id="root"></div>
+    <div id="modal-root"></div>
+    <noscript>
+      <div style="position: fixed; inset: 0; background: #f3f4f6; color: #111827; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: sans-serif;">
+        <h1 style="font-size: 1.5rem; font-weight: bold;">JavaScript Required</h1>
+        <p style="margin-top: 0.5rem;">This application cannot run without JavaScript. Please enable it in your browser settings and refresh the page.</p>
+      </div>
+    </noscript>
+    <script>
+      if (!('HTMLScriptElement' in window) || !HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) {
+        document.getElementById('root').innerHTML = `
+          <div style="position: fixed; inset: 0; background: #f3f4f6; color: #111827; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: sans-serif; text-align: center; padding: 1rem;">
+            <h1 style="font-size: 1.5rem; font-weight: bold;">Unsupported Browser</h1>
+            <p style="margin-top: 0.5rem;">Your browser does not support features required by this application (e.g., Import Maps).</p>
+            <p style="margin-top: 0.25rem;">Please update to the latest version of a modern browser like Chrome, Firefox, or Edge to continue.</p>
+          </div>
+        `;
+      }
+    </script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

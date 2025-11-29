@@ -1,0 +1,5 @@
+{
+  "name": "Change Management System",
+  "description": "A React-based frontend for a Change Management System (CMS) that allows users to create, track, and manage change requests. It features role-based views for requesters, engineers, and managers.",
+  "requestFramePermissions": []
+}
